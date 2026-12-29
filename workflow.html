@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多系统协同管理平台 · 焱 Yan</title>
+  <meta name="description" content="从零搭建多个业务系统共用的前端框架，串联登录、审批与数据展示。">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" aria-label="焱的首页"><i></i>YAN</a>
+  <nav aria-label="主导航"><a href="index.html">首页</a><a href="resume.html">简历</a><a href="projects.html" aria-current="location">项目</a><a href="articles.html">文章</a></nav>
+  <button aria-label="切换深浅主题" title="切换深浅主题"><span></span></button>
+</header>
+<main>
+<article>
+  <a href="projects.html">← 项目</a>
+  <h1>多系统协同管理平台</h1>
+  <small>Vue · Element UI · bpmn.js</small>
+  <p class="lead">从零搭建多个业务系统共用的前端框架，串联登录、审批与数据展示。</p>
+  <h2>从一个入口进入多个系统</h2>
+  <p>财务、人事和项目管理各有独立的业务页面。用户在主平台登录后，需要在不同的子系统里继续处理工作。我负责搭建前端框架，接入单点登录，并和团队一起约定各系统的通用样式。</p>
+  <h2>把共用的部分提出来</h2>
+  <p>不同模块都有筛选、列表、分页和详情，但每个模块需要展示的字段不同。我把反复出现的操作封装成通用组件和方法，具体字段和操作交给各业务页面处理。</p>
+  <h2>让审批进度看得见</h2>
+  <p>在审批模块中，我用 bpmn.js 展示流程节点和走向。对使用者来说，打开一张申请单时最想知道的是它走到了哪一步，以及接下来由谁处理。流程图给了这些信息一个共同的位置。</p>
+  <aside><a href="projects.html">← 全部项目</a>
+  <a href="index.html">首页 ↗</a></aside>
+</article>
+</main>
+<footer><span>© 2026 YAN</span><a href="mailto:yan_wangjw@163.com">yan_wangjw@163.com ↗</a></footer>
+</body>
+</html>

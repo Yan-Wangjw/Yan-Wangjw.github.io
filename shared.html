@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第三张表单写完，再谈复用 · 焱 Yan</title>
+  <meta name="description" content="从一个活动报名页出发，给公共组件划一条边界。">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" aria-label="焱的首页"><i></i>YAN</a>
+  <nav aria-label="主导航"><a href="index.html">首页</a><a href="resume.html">简历</a><a href="projects.html">项目</a><a href="articles.html" aria-current="location">文章</a></nav>
+  <button aria-label="切换深浅主题" title="切换深浅主题"><span></span></button>
+</header>
+<main>
+<article>
+  <a href="articles.html">← 文章</a>
+  <h1>第三张表单写完，再谈复用</h1>
+  <small>组件设计</small>
+  <p class="lead">从一个活动报名页出发，给公共组件划一条边界。</p>
+  <h2>两张看起来一样的表单</h2>
+  <p>假设有两个报名页，都要填姓名和活动日期。第一个允许选任意周末，第二个只允许选还有空位的场次。设计稿上的日期选择框长得一样，数据从哪里来、选完会发生什么却已经有了差别。</p>
+  <h2>第三张带来了变化</h2>
+  <p>现在加一张改期申请。原日期需要保留，用户只选新日期，提交前还要比较两次选择。假如前两张表单共用了一个包办所有事情的组件，这时就要开始追加开关，告诉它何时加载场次、何时显示旧值、何时比较。</p>
+  <h2>把变化留在页面里</h2>
+  <p>我会先抽出字段标题、错误提示、间距和日期输入。页面负责获取可选日期、判断是否允许提交，以及提交成功后跳去哪里。这样改期页多出的比较规则只影响自己。</p>
+  <h2>我说的第三张</h2>
+  <p>三是个提醒。代码走查时，我会请同事说说下一种可能出现的需求。如果一个看似简单的变化需要同时修改所有调用方，就再回头看看组件是不是管得太多了。</p>
+  <aside><a href="articles.html">← 全部文章</a>
+  <a href="index.html">首页 ↗</a></aside>
+</article>
+</main>
+<footer><span>© 2026 YAN</span><a href="mailto:yan_wangjw@163.com">yan_wangjw@163.com ↗</a></footer>
+</body>
+</html>
