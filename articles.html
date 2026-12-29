@@ -3,27 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>文章 · 焱 Yan</title>
-  <meta name="description" content="WRITING">
+  <title data-en="Articles · Yan">文章 · 焱 Yan</title>
+  <meta name="description" data-en="Notes on building interfaces, sharing components and visualizing data." content="关于组件设计和数据可视化的技术笔记。">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="index.html" aria-label="焱的首页"><i></i>YAN</a>
-  <nav aria-label="主导航"><a href="index.html">首页</a><a href="resume.html">简历</a><a href="projects.html">项目</a><a href="articles.html" aria-current="page">文章</a></nav>
-  <button aria-label="切换深浅主题" title="切换深浅主题"><span></span></button>
+  <a class="brand" href="index.html" aria-label="焱的首页" data-en="Yan’s homepage"><i></i>YAN</a>
+  <nav aria-label="主导航" data-en="Main navigation"><a href="index.html" data-en="Home">首页</a><a href="resume.html" data-en="Resume">简历</a><a href="projects.html" data-en="Projects">项目</a><a href="articles.html" aria-current="page" data-en="Articles">文章</a></nav>
+  <div class="controls">
+    <button class="language" type="button" aria-label="切换到英文" title="切换到英文">EN</button>
+    <button class="theme" type="button" aria-label="切换深浅主题" title="切换深浅主题" data-en="Toggle light and dark mode"><span></span></button>
+  </div>
 </header>
 <main>
-<article><small>WRITING</small><h1>文章</h1>
+<article><small>WRITING</small><h1 data-en="Articles">文章</h1>
   <a class="row" href="missing.html">
     <small>01</small>
-    <div><strong>折线图里，没填的数该画在哪？</strong><p>用三天的气温记录，看看 0、空值和断线各自表达了什么。</p></div>
+    <div><strong data-en="How Should a Line Chart Show Missing Data?">折线图里，没填的数该画在哪？</strong><p data-en="Three days of temperature readings show how zero, a missing value and a gap in a line tell different stories.">用三天的气温记录，看看 0、空值和断线各自表达了什么。</p></div>
     <b>↗</b>
   </a>
   <a class="row" href="shared.html">
     <small>02</small>
-    <div><strong>第三张表单写完，再谈复用</strong><p>从一个活动报名页出发，给公共组件划一条边界。</p></div>
+    <div><strong data-en="Build Three Forms Before You Share a Component">第三张表单写完，再谈复用</strong><p data-en="An event registration page helps us decide what belongs in a shared component.">从一个活动报名页出发，给公共组件划一条边界。</p></div>
     <b>↗</b>
   </a></article>
 </main>

@@ -3,33 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>第三张表单写完，再谈复用 · 焱 Yan</title>
-  <meta name="description" content="从一个活动报名页出发，给公共组件划一条边界。">
+  <title data-en="Build Three Forms Before You Share a Component · Yan">第三张表单写完，再谈复用 · 焱 Yan</title>
+  <meta name="description" data-en="An event registration page helps us decide what belongs in a shared component." content="从一个活动报名页出发，给公共组件划一条边界。">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="index.html" aria-label="焱的首页"><i></i>YAN</a>
-  <nav aria-label="主导航"><a href="index.html">首页</a><a href="resume.html">简历</a><a href="projects.html">项目</a><a href="articles.html" aria-current="location">文章</a></nav>
-  <button aria-label="切换深浅主题" title="切换深浅主题"><span></span></button>
+  <a class="brand" href="index.html" aria-label="焱的首页" data-en="Yan’s homepage"><i></i>YAN</a>
+  <nav aria-label="主导航" data-en="Main navigation"><a href="index.html" data-en="Home">首页</a><a href="resume.html" data-en="Resume">简历</a><a href="projects.html" data-en="Projects">项目</a><a href="articles.html" aria-current="location" data-en="Articles">文章</a></nav>
+  <div class="controls">
+    <button class="language" type="button" aria-label="切换到英文" title="切换到英文">EN</button>
+    <button class="theme" type="button" aria-label="切换深浅主题" title="切换深浅主题" data-en="Toggle light and dark mode"><span></span></button>
+  </div>
 </header>
 <main>
 <article>
-  <a href="articles.html">← 文章</a>
-  <h1>第三张表单写完，再谈复用</h1>
-  <small>组件设计</small>
-  <p class="lead">从一个活动报名页出发，给公共组件划一条边界。</p>
-  <h2>两张看起来一样的表单</h2>
-  <p>假设有两个报名页，都要填姓名和活动日期。第一个允许选任意周末，第二个只允许选还有空位的场次。设计稿上的日期选择框长得一样，数据从哪里来、选完会发生什么却已经有了差别。</p>
-  <h2>第三张带来了变化</h2>
-  <p>现在加一张改期申请。原日期需要保留，用户只选新日期，提交前还要比较两次选择。假如前两张表单共用了一个包办所有事情的组件，这时就要开始追加开关，告诉它何时加载场次、何时显示旧值、何时比较。</p>
-  <h2>把变化留在页面里</h2>
-  <p>我会先抽出字段标题、错误提示、间距和日期输入。页面负责获取可选日期、判断是否允许提交，以及提交成功后跳去哪里。这样改期页多出的比较规则只影响自己。</p>
-  <h2>我说的第三张</h2>
-  <p>三是个提醒。代码走查时，我会请同事说说下一种可能出现的需求。如果一个看似简单的变化需要同时修改所有调用方，就再回头看看组件是不是管得太多了。</p>
-  <aside><a href="articles.html">← 全部文章</a>
-  <a href="index.html">首页 ↗</a></aside>
+  <a href="articles.html" data-en="← Articles">← 文章</a>
+  <h1 data-en="Build Three Forms Before You Share a Component">第三张表单写完，再谈复用</h1>
+  <small data-en="Component design">组件设计</small>
+  <p class="lead" data-en="An event registration page helps us decide what belongs in a shared component.">从一个活动报名页出发，给公共组件划一条边界。</p>
+  <h2 data-en="Two forms that look alike">两张看起来一样的表单</h2>
+  <p data-en="Imagine two registration pages that both ask for a name and an event date. The first accepts any weekend. The second only allows sessions with seats left. The date pickers look identical in the mockups, but they get their data from different places and respond differently to a selection.">假设有两个报名页，都要填姓名和活动日期。第一个允许选任意周末，第二个只允许选还有空位的场次。设计稿上的日期选择框长得一样，数据从哪里来、选完会发生什么却已经有了差别。</p>
+  <h2 data-en="Then comes the third form">第三张带来了变化</h2>
+  <p data-en="Now add a rescheduling request. Keep the original date, let the user choose a new one and compare the two before submitting. If one component handled everything on the first two pages, it now needs flags for when to load sessions, show the old date and compare the values.">现在加一张改期申请。原日期需要保留，用户只选新日期，提交前还要比较两次选择。假如前两张表单共用了一个包办所有事情的组件，这时就要开始追加开关，告诉它何时加载场次、何时显示旧值、何时比较。</p>
+  <h2 data-en="Keep changing rules on the page">把变化留在页面里</h2>
+  <p data-en="I start by extracting field labels, error messages, spacing and the date input. The page fetches available dates, decides whether the user can submit and handles navigation after success. That keeps the comparison rule local to the rescheduling page.">我会先抽出字段标题、错误提示、间距和日期输入。页面负责获取可选日期、判断是否允许提交，以及提交成功后跳去哪里。这样改期页多出的比较规则只影响自己。</p>
+  <h2 data-en="Why three?">我说的第三张</h2>
+  <p data-en="Three is a reminder. During a code review, I ask a teammate to describe the next likely requirement. If a small change would force every caller to change too, it’s time to check whether the component has taken on too much.">三是个提醒。代码走查时，我会请同事说说下一种可能出现的需求。如果一个看似简单的变化需要同时修改所有调用方，就再回头看看组件是不是管得太多了。</p>
+  <aside><a href="articles.html" data-en="← All articles">← 全部文章</a>
+  <a href="index.html" data-en="Home ↗">首页 ↗</a></aside>
 </article>
 </main>
 <footer><span>© 2026 YAN</span><a href="mailto:yan_wangjw@163.com">yan_wangjw@163.com ↗</a></footer>

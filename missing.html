@@ -3,27 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>折线图里，没填的数该画在哪？ · 焱 Yan</title>
-  <meta name="description" content="用三天的气温记录，看看 0、空值和断线各自表达了什么。">
+  <title data-en="How Should a Line Chart Show Missing Data? · Yan">折线图里，没填的数该画在哪？ · 焱 Yan</title>
+  <meta name="description" data-en="Three days of temperature readings show how zero, a missing value and a gap in a line tell different stories." content="用三天的气温记录，看看 0、空值和断线各自表达了什么。">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="index.html" aria-label="焱的首页"><i></i>YAN</a>
-  <nav aria-label="主导航"><a href="index.html">首页</a><a href="resume.html">简历</a><a href="projects.html">项目</a><a href="articles.html" aria-current="location">文章</a></nav>
-  <button aria-label="切换深浅主题" title="切换深浅主题"><span></span></button>
+  <a class="brand" href="index.html" aria-label="焱的首页" data-en="Yan’s homepage"><i></i>YAN</a>
+  <nav aria-label="主导航" data-en="Main navigation"><a href="index.html" data-en="Home">首页</a><a href="resume.html" data-en="Resume">简历</a><a href="projects.html" data-en="Projects">项目</a><a href="articles.html" aria-current="location" data-en="Articles">文章</a></nav>
+  <div class="controls">
+    <button class="language" type="button" aria-label="切换到英文" title="切换到英文">EN</button>
+    <button class="theme" type="button" aria-label="切换深浅主题" title="切换深浅主题" data-en="Toggle light and dark mode"><span></span></button>
+  </div>
 </header>
 <main>
 <article>
-  <a href="articles.html">← 文章</a>
-  <h1>折线图里，没填的数该画在哪？</h1>
-  <small>数据可视化</small>
-  <p class="lead">用三天的气温记录，看看 0、空值和断线各自表达了什么。</p>
-  <h2>一个凭空出现的低谷</h2>
-  <p>假设有三天的气温记录，第一天 18 °C，第二天仪器停了，第三天 21 °C。如果把缺失的值补成 0，读者看到的就是一次剧烈降温。仪器停机这件事，最后变成了一条错误的天气新闻。</p>
-  <h2>先检查，再转换</h2>
-  <p>JavaScript 中，Number("") 和 Number(null) 都会得到 0。遇到表单传来的空字符串，我会先处理缺失和空白，再做数值转换。下面的例子只接收数字、数字字符串和空值。</p>
+  <a href="articles.html" data-en="← Articles">← 文章</a>
+  <h1 data-en="How Should a Line Chart Show Missing Data?">折线图里，没填的数该画在哪？</h1>
+  <small data-en="Data visualization">数据可视化</small>
+  <p class="lead" data-en="Three days of temperature readings show how zero, a missing value and a gap in a line tell different stories.">用三天的气温记录，看看 0、空值和断线各自表达了什么。</p>
+  <h2 data-en="A dip that never happened">一个凭空出现的低谷</h2>
+  <p data-en="Imagine three days of temperature readings. On day one it was 18 °C, on day two the sensor stopped working, and on day three it was 21 °C. Fill the gap with zero and readers see a sudden cold snap. A sensor outage has turned into a false weather report.">假设有三天的气温记录，第一天 18 °C，第二天仪器停了，第三天 21 °C。如果把缺失的值补成 0，读者看到的就是一次剧烈降温。仪器停机这件事，最后变成了一条错误的天气新闻。</p>
+  <h2 data-en="Check the input before converting it">先检查，再转换</h2>
+  <p data-en="In JavaScript, Number(&quot;&quot;) and Number(null) both return 0. When a form sends an empty string, I check for missing values and whitespace before converting anything to a number. This example handles numbers, numeric strings and missing values.">JavaScript 中，Number("") 和 Number(null) 都会得到 0。遇到表单传来的空字符串，我会先处理缺失和空白，再做数值转换。下面的例子只接收数字、数字字符串和空值。</p>
   <pre><code>function temperature(value) {
   if (typeof value === 'string') {
     if (!value.trim()) return null
@@ -34,12 +37,12 @@
 
 const data = [18, '', 21].map(temperature)
 const series = [{ type: 'line', data, connectNulls: false }]</code></pre>
-  <h2>断开的地方也需要说明</h2>
-  <p>在 ECharts 里，我保留第二天的横轴位置，显示实际采样点，让折线在缺测处断开。图下再补一句“第二天未采集”。如果确实要展示估算值，我会用另一条虚线，并在图例里说明估算方式。</p>
-  <h2>最后换一组数据</h2>
-  <p>把第二天换成真的 0 °C，再看一次图。现在应该能看到一个落在零度的点。这是一个很小的测试，却能同时检查数据转换和图表显示。</p>
-  <aside><a href="articles.html">← 全部文章</a>
-  <a href="index.html">首页 ↗</a></aside>
+  <h2 data-en="Explain the gap">断开的地方也需要说明</h2>
+  <p data-en="In ECharts, I keep day two on the horizontal axis, mark the actual readings and leave a gap in the line. Below the chart I add “No reading on day two.” If I need to show estimates, I draw a separate dashed line and explain the method in the legend.">在 ECharts 里，我保留第二天的横轴位置，显示实际采样点，让折线在缺测处断开。图下再补一句“第二天未采集”。如果确实要展示估算值，我会用另一条虚线，并在图例里说明估算方式。</p>
+  <h2 data-en="One last test">最后换一组数据</h2>
+  <p data-en="Replace the missing reading with an actual 0 °C and check the chart again. A point should now appear at zero. This small test checks both the conversion and the way the chart renders the result.">把第二天换成真的 0 °C，再看一次图。现在应该能看到一个落在零度的点。这是一个很小的测试，却能同时检查数据转换和图表显示。</p>
+  <aside><a href="articles.html" data-en="← All articles">← 全部文章</a>
+  <a href="index.html" data-en="Home ↗">首页 ↗</a></aside>
 </article>
 </main>
 <footer><span>© 2026 YAN</span><a href="mailto:yan_wangjw@163.com">yan_wangjw@163.com ↗</a></footer>

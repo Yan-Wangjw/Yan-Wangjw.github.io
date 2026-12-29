@@ -6,7 +6,70 @@ try {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const toggle = document.querySelector('header button')
+  const language = document.querySelector('.language')
+  const translations = Array.from(document.querySelectorAll('[data-en]'), el => {
+    const attr = ['aria-label', 'alt', 'content'].find(name => el.hasAttribute(name))
+    const original = attr ? el.getAttribute(attr) : el.textContent
+    return english => {
+      const text = english ? el.dataset.en : original
+      if (attr) el.setAttribute(attr, text)
+      else el.textContent = text
+      if (el.hasAttribute('title')) el.title = text
+    }
+  })
+
+  const filePreview = location.protocol === 'file:'
+  const url = new URL(location.href)
+
+  function applyLanguage(lang) {
+    const english = lang === 'en'
+    root.lang = english ? 'en' : 'zh-CN'
+    translations.forEach(update => update(english))
+    language.textContent = english ? '中' : 'EN'
+    language.title = english ? 'Switch to Chinese' : '切换到英文'
+    language.setAttribute('aria-label', language.title)
+
+    // Local files may have separate storage per page. Carry the choice in links.
+    if (filePreview) {
+      document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(link => {
+        const url = new URL(link.href)
+        url.searchParams.set('lang', root.lang)
+        link.href = url.href
+      })
+    }
+  }
+
+  function restoreLanguage() {
+    let lang = filePreview ? url.searchParams.get('lang') : null
+    try {
+      lang = lang || localStorage.getItem('language')
+    } catch {
+      // A local preview can still use the language in the link.
+    }
+    applyLanguage(lang)
+  }
+
+  restoreLanguage()
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreLanguage()
+  })
+  window.addEventListener('storage', event => {
+    if (event.key === 'language') applyLanguage(event.newValue)
+  })
+  language.addEventListener('click', () => {
+    applyLanguage(root.lang === 'en' ? 'zh-CN' : 'en')
+    try {
+      if (filePreview && url.searchParams.has('lang')) {
+        url.searchParams.set('lang', root.lang)
+        history.replaceState(null, '', url)
+      }
+      localStorage.setItem('language', root.lang)
+    } catch {
+      // Switching still works on this page without storage.
+    }
+  })
+
+  const toggle = document.querySelector('.theme')
   toggle.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
     try {
